@@ -1,0 +1,182 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class TileManager : MonoBehaviour
+{
+    // ======================
+    // TILE SELECTION
+    // ======================
+    List<Tile> selectedTiles = new List<Tile>();
+
+    // ======================
+    // UI
+    // ======================
+    public GameObject levelCompletePanel;
+
+    // ======================
+    // AUDIO
+    // ======================
+    [Header("Color Voices")]
+    public AudioSource audioSource;
+    public AudioClip redClip;
+    public AudioClip blueClip;
+    public AudioClip greenClip;
+    public AudioClip yellowClip;
+
+    // ======================
+    // GAME START
+    // ======================
+    void Start()
+    {
+        if (levelCompletePanel != null)
+            levelCompletePanel.SetActive(false);
+
+        RandomizeTileColors();
+    }
+
+    // ======================
+    // TILE CLICK
+    // ======================
+    public void SelectTile(Tile tile)
+    {
+        if (selectedTiles.Contains(tile))
+            return;
+
+        selectedTiles.Add(tile);
+        tile.transform.localScale = Vector3.one * 1.1f;
+
+        if (selectedTiles.Count == 3)
+        {
+            CheckMatch();
+        }
+    }
+
+    // ======================
+    // MATCH CHECK
+    // ======================
+    void CheckMatch()
+    {
+        int id = selectedTiles[0].tileID;
+
+        bool isMatch =
+            selectedTiles[1].tileID == id &&
+            selectedTiles[2].tileID == id;
+
+        if (isMatch)
+        {
+            PlayColorSound(id);
+
+            foreach (Tile t in selectedTiles)
+            {
+                Destroy(t.gameObject);
+            }
+
+            Invoke(nameof(CheckLevelComplete), 0.2f);
+        }
+        else
+        {
+            ResetTiles();
+        }
+
+        selectedTiles.Clear();
+    }
+
+    // ======================
+    // RESET SCALE
+    // ======================
+    void ResetTiles()
+    {
+        foreach (Tile t in selectedTiles)
+        {
+            if (t != null)
+                t.transform.localScale = Vector3.one;
+        }
+    }
+
+    // ======================
+    // COLOR VOICE
+    // ======================
+    void PlayColorSound(int id)
+    {
+        if (audioSource == null) return;
+
+        switch (id)
+        {
+            case 0:
+                audioSource.PlayOneShot(redClip);
+                break;
+            case 1:
+                audioSource.PlayOneShot(blueClip);
+                break;
+            case 2:
+                audioSource.PlayOneShot(greenClip);
+                break;
+            case 3:
+                audioSource.PlayOneShot(yellowClip);
+                break;
+        }
+    }
+
+    // ======================
+    // LEVEL COMPLETE
+    // ======================
+    void CheckLevelComplete()
+    {
+        Tile[] remainingTiles = FindObjectsOfType<Tile>();
+
+        if (remainingTiles.Length == 0 && levelCompletePanel != null)
+        {
+            levelCompletePanel.SetActive(true);
+        }
+    }
+
+    // ======================
+    // NEXT LEVEL
+    // ======================
+    public void NextLevel()
+    {
+        int index = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene(index + 1);
+    }
+
+    // ======================
+    // SHUFFLE COLORS ONLY
+    // ======================
+    void RandomizeTileColors()
+    {
+        Tile[] tiles = FindObjectsOfType<Tile>();
+
+        foreach (Tile tile in tiles)
+        {
+            int randomColor = Random.Range(0, 4); // 4 colors
+            tile.SetColor(randomColor);
+        }
+    }
+}
+
+//Tile.cs
+
+using UnityEngine;
+
+public class Tile : MonoBehaviour
+{
+    public int tileID;
+
+    [Header("Color Sprites Order")]
+    // 0=Red, 1=Blue, 2=Green, 3=Yellow, 4=Black, 5=Purple, 6=DarkPurple, 7=Pink, 8=Orange
+    public Sprite[] colorSprites;
+
+    SpriteRenderer spriteRenderer;
+
+    void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    public void SetColor(int id)
+    {
+        tileID = id;
+        spriteRenderer.sprite = colorSprites[id];
+    }
+}

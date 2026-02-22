@@ -1,0 +1,21 @@
+fileFormatVersion: 2
+guid: ec7400bc0ca4b7c4f9f89b5dd7abc7c3
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - levelCompletePanel: {instanceID: 0}
+  - audioSource: {instanceID: 0}
+  - redClip: {fileID: 8300000, guid: 08e6953803e936c4aa187091ea081f1b, type: 3}
+  - blueclip: {fileID: 8300000, guid: ccd0d03fa5446d34391c64405896bf82, type: 3}
+  - greenClip: {fileID: 8300000, guid: 904b3a76a92739b48ac061e2c167bab2, type: 3}
+  - yellowClip: {fileID: 8300000, guid: 909ebb9905f79d94588cf30148a4ef4e, type: 3}
+  - pinkClip: {fileID: 8300000, guid: 6b3bff7c350c16240855b3914c4f60a6, type: 3}
+  - purpleClip: {fileID: 8300000, guid: 1ad0cd9f6e8a05c4c8ca87010b574419, type: 3}
+  - orangeClip: {fileID: 8300000, guid: be1887b24d5f5b1459826d4c5d5a7a8d, type: 3}
+  - blackClip: {fileID: 8300000, guid: d01468f50317b8147a80f6886359c013, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
